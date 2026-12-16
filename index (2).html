@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أثر ثورة ١٩١٩ على المجتمع المصري — مشروع بحثي</title>
+<meta name="description" content="بحث مدرسي في خمسة فصول عن أثر ثورة ١٩١٩ على المجتمع المصري: المجتمع قبل الثورة، والمرأة، ومشاركة الطبقات، والثورة الثقافية والفنية، والوحدة الوطنية والمواطنة.">
+<meta name="theme-color" content="#0c1a27">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#101f2e; --ink-2:#2b4257; --muted:#67798a;
+  --paper:#f8f3e9; --paper-2:#f1e9db; --card:#fffdf8;
+  --line:#e2d7c2; --line-2:#cbbda2;
+  --accent:#9c3b1f; --accent-soft:#c76a45; --gold:#a8823c; --green:#1c4f46;
+  --shadow-sm:0 1px 2px rgba(16,31,46,.05),0 10px 30px rgba(16,31,46,.06);
+  --shadow-lg:0 2px 4px rgba(16,31,46,.05),0 24px 60px rgba(16,31,46,.10);
+  --measure:70ch;
+  --ease:cubic-bezier(.22,.68,.24,1);
+}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;
+  font-size:17.5px; line-height:1.95; font-weight:400;
+  text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.kufi,.label,.chip,.nav a,.num{font-family:"Noto Kufi Arabic","Noto Naskh Arabic",sans-serif; line-height:1.45}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline; text-underline-offset:3px}
+p{margin:0 0 1.05em}
+strong{font-weight:700}
+::selection{background:#e7c9b4; color:#2a150c}
+
+.wrap{width:100%; max-width:1000px; margin:0 auto; padding:0 22px}
+.narrow{max-width:var(--measure); margin-inline:auto}
+
+/* ---------- progress ---------- */
+#progress{position:fixed; inset-block-start:0; inset-inline:0; height:3px; z-index:60; background:transparent}
+#progress span{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--accent)); transition:width .1s linear}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden; color:#f6efe3;
+  background:
+    radial-gradient(1100px 460px at 88% -18%, rgba(156,59,31,.55), transparent 62%),
+    radial-gradient(900px 520px at 4% 112%, rgba(28,79,70,.55), transparent 60%),
+    linear-gradient(168deg,#0c1a27 0%,#132b3e 52%,#1a3b52 100%);
+  padding:clamp(56px,11vw,104px) 0 clamp(44px,8vw,72px);
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);
+  background-size:22px 22px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 78%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 78%);
+}
+.hero .wrap{position:relative; z-index:2}
+.kicker{
+  display:inline-flex; align-items:center; gap:10px; margin:0 0 22px;
+  font-size:.7rem; letter-spacing:.04em; color:#eccfae;
+}
+.kicker::before{content:""; width:34px; height:1px; background:currentColor; opacity:.7}
+.hero h1{
+  margin:0 0 20px; font-weight:700; letter-spacing:-.01em;
+  font-size:clamp(1.95rem,7.4vw,3.5rem); line-height:1.28;
+  text-wrap:balance;
+}
+.hero .lede{margin:0; max-width:46ch; color:#dbe4ec; font-size:clamp(.98rem,2.5vw,1.1rem); line-height:1.9}
+.chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:30px}
+.chip{
+  border:1px solid rgba(246,239,227,.28); border-radius:999px; padding:6px 15px;
+  font-size:.74rem; color:#f1e6d4; letter-spacing:.01em;
+}
+.scroll-cue{
+  display:inline-flex; align-items:center; gap:9px; margin-top:36px;
+  font-family:"Noto Kufi Arabic",sans-serif; font-size:.72rem; color:#c8d5e0;
+}
+.scroll-cue i{display:block; width:1px; height:26px; background:linear-gradient(180deg,#c8d5e0,transparent); animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%,100%{transform:translateY(-3px); opacity:.4}50%{transform:translateY(4px); opacity:1}}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky; top:0; z-index:50;
+  background:rgba(248,243,233,.90); backdrop-filter:blur(12px) saturate(1.1);
+  border-bottom:1px solid var(--line);
+}
+.navrow{display:flex; gap:4px; overflow-x:auto; padding:9px 18px; scrollbar-width:none}
+.navrow::-webkit-scrollbar{display:none}
+.nav a{
+  flex:0 0 auto; font-size:.73rem; color:var(--ink-2); padding:7px 12px;
+  border-radius:999px; white-space:nowrap; position:relative; text-decoration:none;
+  transition:color .2s, background .2s;
+}
+.nav a:hover{color:var(--accent); background:rgba(156,59,31,.07)}
+.nav a.active{color:#fff; background:var(--ink)}
+.nav a.active:hover{color:#fff}
+
+/* ---------- sections ---------- */
+.band{padding:clamp(44px,8vw,86px) 0; position:relative}
+.band--alt{background:var(--paper-2)}
+.band--paper{background:var(--paper)}
+.sec-head{margin:0 0 26px}
+.label{
+  display:block; font-size:.68rem; letter-spacing:.14em; color:var(--accent);
+  margin:0 0 10px; text-transform:uppercase;
+}
+.sec-head h2{
+  margin:0; font-size:clamp(1.4rem,4.6vw,2rem); font-weight:700; color:var(--ink);
+  letter-spacing:-.01em; text-wrap:balance;
+}
+.sec-head .rule{display:block; width:52px; height:3px; background:var(--accent); border-radius:2px; margin-top:18px}
+
+/* ---------- timeline ---------- */
+.timeline{list-style:none; margin:34px 0 0; padding:0; position:relative}
+.timeline::before{
+  content:""; position:absolute; inset-block:6px; inset-inline-start:7px; width:2px;
+  background:linear-gradient(180deg,var(--line-2),var(--line));
+}
+.timeline li{position:relative; padding:0 30px 22px 0; margin:0}
+.timeline li::before{
+  content:""; position:absolute; inset-inline-start:0; top:9px; width:16px; height:16px;
+  border-radius:50%; background:var(--card); border:2px solid var(--accent);
+  box-shadow:0 0 0 4px rgba(156,59,31,.08);
+}
+.t-date{display:block; font-family:"Noto Kufi Arabic",sans-serif; font-size:.74rem; color:var(--accent); margin-bottom:3px}
+.t-ev{display:block; font-size:.95rem; color:var(--ink-2); line-height:1.8}
+
+/* ---------- toc ---------- */
+.toc{display:grid; gap:10px; margin-top:8px}
+.toc a{
+  display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:baseline;
+  padding:15px 18px; background:var(--card); border:1px solid var(--line);
+  border-radius:14px; color:var(--ink); text-decoration:none;
+  transition:transform .25s var(--ease), border-color .25s, box-shadow .25s;
+}
+.toc a:hover{transform:translateY(-2px); border-color:var(--accent-soft); box-shadow:var(--shadow-sm)}
+.toc .n{font-family:"Noto Kufi Arabic",sans-serif; font-size:.7rem; color:var(--accent); white-space:nowrap}
+.toc .t2{font-size:.98rem; line-height:1.7}
+
+/* ---------- prose ---------- */
+.prose{max-width:var(--measure)}
+.prose p{text-align:justify; text-justify:inter-word; hyphens:auto}
+.prose p:first-of-type::first-letter{font-size:1.05em}
+
+/* ---------- chapter ---------- */
+.chapter{position:relative; padding:clamp(44px,8vw,84px) 0}
+.chapter + .chapter{border-top:1px solid var(--line)}
+.chapter-head{display:flex; align-items:flex-start; gap:18px; margin-bottom:6px}
+.chapter-num{
+  flex:0 0 auto; font-family:"Noto Kufi Arabic",sans-serif; font-weight:700;
+  font-size:clamp(2.4rem,9vw,4.2rem); line-height:.95; color:transparent;
+  -webkit-text-stroke:1.5px var(--line-2); letter-spacing:-.02em;
+  margin-top:-6px;
+}
+.chapter-head h2{
+  margin:0; font-size:clamp(1.3rem,4.6vw,1.9rem); font-weight:700; color:var(--ink);
+  line-height:1.4; text-wrap:balance;
+}
+.subq{
+  margin:26px 0 30px; padding:16px 20px; border:0;
+  border-inline-start:3px solid var(--accent); background:rgba(156,59,31,.055);
+  border-radius:0 12px 12px 0; font-size:.96rem; color:#6d3a25; line-height:1.85;
+  max-width:var(--measure);
+}
+.subq b{font-family:"Noto Kufi Arabic",sans-serif; font-size:.78rem; color:var(--accent); display:block; margin-bottom:5px; font-weight:600}
+
+.panel{
+  margin:32px 0 0; padding:22px 22px 14px; background:var(--card);
+  border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-sm);
+  max-width:var(--measure);
+}
+.panel h3{
+  margin:0 0 14px; font-size:.78rem; letter-spacing:.05em; color:var(--green);
+  font-family:"Noto Kufi Arabic",sans-serif; font-weight:600;
+}
+.panel ul{list-style:none; margin:0; padding:0}
+.panel li{
+  position:relative; padding-inline-start:28px; margin-bottom:11px;
+  font-size:.94rem; line-height:1.85; color:#20362f;
+}
+.panel li::before{
+  content:"✓"; position:absolute; inset-inline-start:0; top:0;
+  color:var(--green); font-weight:700; font-size:.9em;
+}
+.refs{
+  margin:26px 0 0; padding:18px 20px; border:1px dashed var(--line-2);
+  border-radius:14px; max-width:var(--measure);
+}
+.refs h3{margin:0 0 10px; font-size:.72rem; letter-spacing:.08em; color:var(--muted); font-family:"Noto Kufi Arabic",sans-serif}
+.refs ul{list-style:none; margin:0; padding:0}
+.refs li{font-size:.85rem; color:var(--ink-2); line-height:1.9; padding-inline-start:16px; position:relative; margin-bottom:4px}
+.refs li::before{content:"—"; position:absolute; inset-inline-start:0; color:var(--line-2)}
+
+/* ---------- sources ---------- */
+.srcbox{
+  background:var(--card); border:1px solid var(--line); border-radius:18px;
+  padding:26px 24px; box-shadow:var(--shadow-sm); max-width:var(--measure);
+}
+.srcbox ol{margin:0; padding-inline-start:22px}
+.srcbox li{font-size:.92rem; color:var(--ink-2); margin-bottom:11px; line-height:1.9}
+
+/* ---------- team ---------- */
+.team{display:grid; gap:12px; grid-template-columns:1fr; margin-top:26px}
+.member{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:16px 18px; box-shadow:var(--shadow-sm);
+}
+.member .role{
+  display:block; font-family:"Noto Kufi Arabic",sans-serif; font-size:.72rem;
+  letter-spacing:.06em; color:var(--accent); margin-bottom:14px;
+}
+.blank{display:block; border-bottom:1.5px dotted var(--line-2); height:22px}
+.blankline{display:flex; align-items:flex-end; gap:10px; margin-top:8px; font-size:.9rem; color:var(--ink-2)}
+.blankline .k{flex:0 0 auto; font-family:"Noto Kufi Arabic",sans-serif; font-size:.78rem; color:var(--muted)}
+.blankline .blank{flex:1 1 auto}
+.note{margin-top:14px; font-size:.84rem; color:var(--muted)}
+
+/* ---------- footer ---------- */
+footer{background:#0c1a27; color:#c6d2dc; padding:clamp(36px,6vw,56px) 0}
+footer .grid{display:flex; flex-wrap:wrap; gap:22px; justify-content:space-between; align-items:flex-end}
+footer .kufi{font-family:"Noto Kufi Arabic",sans-serif; font-size:.92rem; color:#f2e8d7; margin-bottom:6px}
+footer .small{font-size:.78rem; color:#8fa3b3; line-height:1.8}
+footer a{color:#e2b98f; text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0; transform:translateY(16px)}
+.reveal.in{opacity:1; transform:none; transition:opacity .75s var(--ease), transform .75s var(--ease)}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1 !important; transform:none !important; transition:none !important}
+  .scroll-cue i{animation:none}
+}
+
+/* ---------- responsive ---------- */
+@media (min-width:700px){
+  body{font-size:18.5px}
+  .toc{grid-template-columns:1fr 1fr}
+  .team{grid-template-columns:1fr 1fr}
+  .chapter-num{font-size:clamp(3.4rem,6vw,4.6rem)}
+  .panel{padding:26px 26px 16px}
+}
+@media (min-width:960px){
+  .hero .wrap{padding-inline:0}
+  .chapter-head{gap:26px}
+  .timeline{display:grid; grid-template-columns:1fr 1fr; column-gap:44px}
+  .timeline::before{display:none}
+  .timeline li{padding-bottom:26px}
+  .timeline li::before{display:none}
+  .team{grid-template-columns:repeat(3,1fr)}
+}
+@media print{
+  .nav,#progress,.scroll-cue{display:none !important}
+  body{background:#fff; font-size:11.5pt}
+  .band,.chapter{padding:18pt 0; break-inside:auto}
+  .chapter + .chapter{border-top:1px solid #ccc}
+  .panel,.srcbox,.member,.refs{box-shadow:none}
+  .reveal{opacity:1 !important; transform:none !important}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"><span></span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">نظام البكالوريا المصرية · الصف الثاني الثانوي · مادة التاريخ الوطني</p>
+    <h1>أثر ثورة ١٩١٩ على المجتمع المصري</h1>
+    <p class="lede">بحث في خمسة فصول: المجتمع قبل الثورة، والمرأة، ومشاركة الطبقات، والثورة الثقافية والفنية، والوحدة الوطنية والمواطنة.</p>
+    <div class="chips">
+      <span class="chip">النشاط التطبيقي «المشروع البحثي»</span>
+      <span class="chip">خمسة فصول</span>
+      <span class="chip">الفترة ١٩١٤ – ١٩٢٤</span>
+    </div>
+    <span class="scroll-cue">اقرأ البحث<i></i></span>
+  </div>
+</header>
+
+<nav class="nav" aria-label="فهرس الموقع">
+  <div class="navrow">
+    <a href="#top">البداية</a>
+    <a href="#timeline">خط الزمن</a>
+    <a href="#toc">الفهرس</a>
+    <a href="#intro">المقدمة</a>
+    <a href="#ch1">الفصل الأول</a>
+    <a href="#ch2">الفصل الثاني</a>
+    <a href="#ch3">الفصل الثالث</a>
+    <a href="#ch4">الفصل الرابع</a>
+    <a href="#ch5">الفصل الخامس</a>
+    <a href="#conclusion">الخاتمة</a>
+    <a href="#sources">المصادر</a>
+    <a href="#team">الفريق</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<section class="band band--alt" id="timeline">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">من الاحتلال إلى البرلمان</span>
+      <h2>خط الزمن</h2>
+      <span class="rule"></span>
+    </div>
+    <ol class="timeline"><li><span class="t-date">١٨٨٢</span><span class="t-ev">الاحتلال البريطاني لمصر</span></li><li><span class="t-date">١٩٠٦</span><span class="t-ev">حادثة دنشواي</span></li><li><span class="t-date">١٩١٤</span><span class="t-ev">الحماية والأحكام العرفية</span></li><li><span class="t-date">نوفمبر ١٩١٨</span><span class="t-ev">تشكيل الوفد وجمع التوكيلات</span></li><li><span class="t-date">٨ مارس ١٩١٩</span><span class="t-ev">اعتقال سعد زغلول ونفيه إلى مالطة</span></li><li><span class="t-date">مارس ١٩١٩</span><span class="t-ev">مظاهرات الطلبة، وإضراب العمال، ومظاهرة النساء في ١٦ مارس</span></li><li><span class="t-date">ديسمبر ١٩١٩</span><span class="t-ev">لجنة ملنر ومقاطعتها</span></li><li><span class="t-date">٢٨ فبراير ١٩٢٢</span><span class="t-ev">إنهاء الحماية والاعتراف بالاستقلال</span></li><li><span class="t-date">١٩ أبريل ١٩٢٣</span><span class="t-ev">صدور دستور ١٩٢٣</span></li><li><span class="t-date">مارس ١٩٢٤</span><span class="t-ev">افتتاح البرلمان وأول وزارة وفدية</span></li></ol>
+  </div>
+</section>
+
+<section class="band band--paper" id="toc">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">محتويات البحث</span>
+      <h2>الفهرس</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="toc reveal">
+      <a href="#intro"><span class="n">المقدمة</span><span class="t2">السؤال والمنهج وحدود البحث</span></a>
+      <a href="#ch1"><span class="n">الفصل الأول</span><span class="t2">المجتمع المصري قبل ثورة ١٩١٩</span></a><a href="#ch2"><span class="n">الفصل الثاني</span><span class="t2">المرأة المصرية في ثورة ١٩١٩</span></a><a href="#ch3"><span class="n">الفصل الثالث</span><span class="t2">مشاركة الطبقات في الوحدة الوطنية</span></a><a href="#ch4"><span class="n">الفصل الرابع</span><span class="t2">الثورة الثقافية والفنية</span></a><a href="#ch5"><span class="n">الفصل الخامس</span><span class="t2">الوحدة الوطنية والمواطنة</span></a>
+      <a href="#conclusion"><span class="n">الخاتمة</span><span class="t2">النتائج والتوصيات</span></a>
+      <a href="#sources"><span class="n">المصادر</span><span class="t2">قائمة المراجع الكاملة</span></a>
+      <a href="#team"><span class="n">الفريق</span><span class="t2">أسماء الطلاب والمشرف</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt" id="intro">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">مدخل البحث</span>
+      <h2>المقدمة المشتركة</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="prose reveal"><p>في سنة ١٩١٩ خرج المصريون إلى الشوارع في موجة احتجاج لم يشهدوا مثلها من قبل، ولم تكن هذه الموجة رد فعل على حادثة واحدة، بل كانت تعبيرًا عن سنوات من الضيق والظلم تراكمت خلال الحرب العالمية الأولى. بريطانيا كانت قد أعلنت الحماية على مصر في ديسمبر ١٩١٤، وفرضت الأحكام العرفية، وقيّدت الصحافة والأحزاب، وسخّرت موارد البلد لخدمة حربها. ولما قرر سعد زغلول ورفاقه تشكيل وفد للسفر إلى مؤتمر الصلح والمطالبة باستقلال مصر، رفضت السلطات البريطانية، ثم اعتقلتهم في ٨ مارس ١٩١٩ ونفتهم إلى مالطة، فكان هذا الاعتقال الشرارة التي أشعلت الثورة.</p>
+<p>يهتم البحث بالسؤال: ما الأثر الذي تركته ثورة ١٩١٩ على المجتمع المصري اجتماعيًا وثقافيًا وسياسيًا؟ اخترناه لأن الثورة لا تُقاس بعدد أيامها، بل بما تغيّر بعدها في طريقة تفكير الناس وعلاقاتهم بالسلطة. فبعد ١٩١٩ لم يبقَ المجتمع كما كان: خرجت المرأة إلى الشارع، وشاركت الطبقات كلها، وتغيّرت لغة الناس عن بلدهم وحقوقهم، وظهرت أسماء وأشكال جديدة في الصحافة والأدب والفن.</p>
+<p>اعتمد البحث على المنهج التاريخي الوصفي: قراءة الأحداث في تسلسلها الزمني ثم تفسير أثرها، بالرجوع إلى كتاب التاريخ الوطني المقرر، ومؤلفات عبد الرحمن الرافعي وعبد العظيم رمضان وطارق البشري، ومذكرات سعد زغلول وهدى شعراوي. وقسّمنا البحث خمسة فصول، يتولى كل طالب فصلًا بسؤاله الفرعي ومصادره ليدافع عن الجزء الذي كتبه. أما حدوده فهي ١٩١٤ – ١٩٢٤، من ظروف الحرب والحماية إلى دستور ١٩٢٣ وأول برلمان.</p></div>
+  </div>
+</section>
+
+
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <span class="chapter-num">٠١</span>
+      <div>
+        <span class="label">الفصل الأول</span>
+        <h2>المجتمع المصري قبل ثورة ١٩١٩</h2>
+      </div>
+    </div>
+    <blockquote class="subq reveal"><b>السؤال الفرعي</b>كيف كانت أحوال المجتمع المصري قبيل ١٩١٩ حتى صار مستعدًا للثورة؟</blockquote>
+    <div class="prose reveal">
+      <p>قبل سنة ١٩١٩ كان المجتمع المصري يعيش تحت ضغطين في الوقت نفسه: ضغط سياسي من الاحتلال البريطاني، وضغط اقتصادي واجتماعي من الحرب العالمية الأولى. في ١٨ ديسمبر ١٩١٤ أعلنت بريطانيا الحماية على مصر، وأصبحت البلاد رسميًا تحت سيطرة المندوب السامي البريطاني، وأُعلنت الأحكام العرفية في ٢ نوفمبر ١٩١٤، فصارت السلطة العسكرية تستطيع اعتقال الناس ومحاكمتهم أمام محاكم عسكرية، وتُعطّل الصحف، وتضايق الأحزاب وخصوصًا الحزب الوطني. وقد وصف المؤرخ عبد الرحمن الرافعي هذه السنوات بأنها سنوات «الحماية والأحكام العرفية»، أي سنوات سُلبت فيها البلاد حقها في أن تحكم نفسها.</p><p>ولم تبدأ هذه الضغوط سنة ١٩١٤، بل كانت سنوات الاحتلال التي سبقتها قد هيّأتها. فمنذ احتلال بريطانيا لمصر سنة ١٨٨٢ أدارت البلاد بمستشارين بريطانيين في الوزارات، وحصرت المصريين في الوظائف الدنيا، وبرّرت بقاءها بحماية الأقليات وبسداد الدين العام. وفي سنة ١٩٠٤ وقّعت بريطانيا وفرنسا الاتفاق الودي، فاعترفت فرنسا بمصالح بريطانيا في مصر، وشعر المصريون أن باب التدخل الأوروبي لصالحهم قد أُغلق. ثم جاءت حادثة دنشواي سنة ١٩٠٦، حين حُكم على فلاحين من القرية بالإعدام والجلد بعد مشاجرة مع ضباط إنجليز، فصارت في وعي الناس دليلًا على أن القانون في مصر قانون المنتصر. وفي سنة ١٩٠٧ أسّس مصطفى كامل الحزب الوطني، ثم قاده بعده محمد فريد، وربط الحزب بين المطالبة بالجلاء والدستور وبين التعليم والنقابات. وفي سنة ١٩١٣ أُنشئت الجمعية التشريعية كصورة من التمثيل المحدود، لكنها عُطّلت بعد إعلان الحماية، فلم يبقَ للمصريين منبر شرعي يعبّرون فيه عن مطالبهم.</p><p>أما الاقتصاد فقد كان أكثر ما أثقل كاهل الناس. كان القطن عصب الحياة الزراعية في مصر، ولكن سعره هبط هبوطًا حادًا بعد الحرب من نحو أربعة جنيهات للقنطار إلى ما يقارب الجنيه وستين قرشًا، ثم احتكرت الحكومة البريطانية محصول ١٩١٧ ومحصول ١٩١٨ وحددت سعره بأقل من سعره العالمي، فبلغت خسارة مصر من محصول ١٩١٨ وحده نحو ٣٢ مليون جنيه. ولم يقتصر الضرر على كبار الملاك، بل وصل إلى الفلاح الصغير الذي اضطر إلى بيع محصوله بأبخس الأثمان، ثم إلى بيع مصوغات زوجته وماشيته، ثم إلى الاستدانة من المرابين ليدفع الضرائب. وارتفعت أسعار النقل والمواصلات، وارتفعت معها أسعار السلع، فانخفضت قيمة الأجور الحقيقية للعمال والموظفين.</p><p>وفي الجانب الاجتماعي كانت الحرب قد أخذت من الناس رجالهم. جمعت القوات البريطانية مئات الآلاف من العمال والفلاحين بالإكراه للعمل في «فرقة العمل المصرية» في مشروعات الجيش في مصر وفلسطين وغيرها، ومات كثير منهم من المرض وسوء المعاملة، فصار في كل قرية تقريبًا بيت ينتظر عائدًا لن يعود. ويضاف إلى ذلك أن نظام الامتيازات الأجنبية كان يضع الأجانب في مكانة أعلى من المصريين أمام القانون والضرائب والمحاكم، وكانت المصالح الأجنبية تسيطر على البنوك والمتاجر والمصانع الكبرى.</p><p>ويُقدَّر عدد المصريين الذين جُمعوا للعمل في مشروعات الجيش بأكثر من مليون رجل، في بلد كان تعداده في إحصاء ١٩١٧ نحو ثلاثة عشر مليونًا، أي أن الأمر مسّ كل أسرة تقريبًا. ولم يقتصر على الرجال: صادرت السلطات الغلال والعلف والجمال والعربات، واستولت على المباني لتحويلها إلى ثكنات ومستشفيات، فارتفعت أسعار الخبز واللحم والسكر، وقلّ ما يحتاجه الفلاح لزراعته. وفي سنة ١٩١٨ انتشر وباء الإنفلونزا في مصر كما انتشر في العالم، وحصد أرواح عشرات الآلاف، وكان الفقراء أشد الناس تضررًا منه. فاجتمع على المصري في تلك السنوات الغلاء والتجنيد والمرض والاعتقال السياسي في وقت واحد.</p><p>لكن هذه السنوات نفسها مهّدت للثورة. فالتعليم انتشر نسبيًا، وظهرت طبقة متعلمة من طلبة المدارس العليا والمحامين والموظفين والصحفيين، وانتشرت الصحف، وتكوّنت جمعيات وأحزاب تناقش الاستقلال والدستور. وبدأت طبقات كانت بعيدة عن السياسة، مثل الفلاحين والنساء، تدخل الحركة الوطنية في ١٩١٨ و١٩١٩. وعندما انتهت الحرب في ١١ نوفمبر ١٩١٨ وبدأ الحديث عن مؤتمر الصلح وحق الشعوب في تقرير مصيرها، شعر المصريون أن الفرصة سانحة، فتشكّل الوفد برئاسة سعد زغلول، وبدأ يجمع التوكيلات ليعلن أنه يتحدث باسم الأمة.</p><p>وهكذا نستطيع أن نقول إن المجتمع الذي انفجر في مارس ١٩١٩ لم يكن مجتمعًا مفاجأً بالثورة، بل مجتمعًا تعب من الغلاء والاعتقال والتجنيد الإجباري، ووعى في الوقت نفسه أن لديه حقًا يمكن أن يطالب به، وأن لديه قيادة تريد أن تمثله. ولهذا انتشرت المظاهرات في المدن والقرى بسرعة لم يتوقعها الإنجليز أنفسهم.</p>
+    </div>
+    <div class="panel reveal">
+      <h3>ما توصل إليه هذا الجزء</h3>
+      <ul><li>الحماية البريطانية والأحكام العرفية ألغيتا حرية المصريين في التعبير والتنظيم، وأضعفتا ثقتهم في السلطة القائمة.</li><li>الحرب العالمية الأولى أضرّت بالفلاح والعامل والموظف معًا، فجمعت الطبقات في الشعور نفسه بالظلم.</li><li>الحزب الوطني ثم الجمعية التشريعية وتعطيلها بعد الحماية تركا المصريين بلا منبر سياسي، فانتقلت المطالبة إلى الشارع والصحافة.</li><li>انتشار التعليم والصحف، ثم الحديث عن حق تقرير المصير بعد الحرب، هما اللذان حوّلا الغضب إلى حركة وطنية منظمة.</li></ul>
+    </div>
+    <aside class="refs reveal">
+      <h3>مصادر هذا الفصل</h3>
+      <ul><li>عبد الرحمن الرافعي، «ثورة ١٩١٩: تاريخ مصر القومي من سنة ١٩١٧ إلى سنة ١٩٢١»، دار المعارف، القاهرة.</li><li>كتاب التاريخ الوطني، الصف الثاني الثانوي، نظام البكالوريا المصرية ٢٠٢٦ / ٢٠٢٧، وزارة التربية والتعليم والتعليم الفني.</li><li>عبد العظيم رمضان، «تطور الحركة الوطنية في مصر ١٩١٨ – ١٩٣٦»، الهيئة المصرية العامة للكتاب.</li><li>«الوقائع المصرية»، الجريدة الرسمية، أعداد ١٩١٤ – ١٩١٨.</li></ul>
+    </aside>
+  </div>
+</section>
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <span class="chapter-num">٠٢</span>
+      <div>
+        <span class="label">الفصل الثاني</span>
+        <h2>المرأة المصرية في ثورة ١٩١٩</h2>
+      </div>
+    </div>
+    <blockquote class="subq reveal"><b>السؤال الفرعي</b>كيف خرجت المرأة المصرية من البيت إلى الشارع في ١٩١٩، وما الذي تغيّر في موقعها بعد ذلك؟</blockquote>
+    <div class="prose reveal">
+      <p>من أهم ما يميز ثورة ١٩١٩ أنها كانت أول حركة وطنية في مصر تظهر فيها المرأة في الشارع بأعداد كبيرة وبشكل علني. قبل الثورة كان خروج المرأة من الطبقات العليا والمتوسطة محدودًا جدًا، وكان تعليم البنات قليلًا، وكانت العادات تمنع الفتاة من السير في المظاهرات أو الحديث في السياسة. لكن ظروف الحرب والاعتقالات غيّرت هذا الوضع سريعًا، لأن الاعتقالات طالت زعماء الوفد، فبدأت النساء يتحركن بدلًا منهم في جمع التوكيلات ونقل الأخبار وتنظيم الاحتجاجات.</p><p>وقد شهد يوم ١٦ مارس ١٩١٩ مظاهرة نسائية كبرى في القاهرة، تجاوز عدد المشاركات فيها ثلاثمائة سيدة، وقدّمن احتجاجًا مكتوبًا إلى قناصل الدول الأجنبية يشرح ما يحدث في مصر ويطلب وقف القمع. وكان من بين المشاركات صفية زغلول زوجة سعد زغلول، التي تحوّل بيتها «بيت الأمة» إلى مركز للحركة الوطنية بعد نفي زوجها، وهدى شعراوي التي تروي في مذكراتها كيف قررت النساء النزول إلى الشارع رغم الخوف والرفض الاجتماعي. ولم تكن هذه المظاهرة حادثة معزولة، بل جاءت بعد أيام من المظاهرات الطلابية وإضراب المحامين وعمال السكك الحديدية، فصارت المرأة جزءًا من حركة شعبية شاملة لا من حدث جانبي فيها.</p><p>ولم يقتصر دور النساء على المظاهرات. فقد استُخدمت النساء في نقل الرسائل بين قيادة الوفد في الخارج والقيادة في الداخل، وكان ذلك خطرًا حقيقيًا لأن البريد كان مراقبًا والاعتقال سهلًا. وشاركت النساء في جمع التبرعات لمساعدة أسر المعتقلين والمصابين، وفي إعداد الاحتجاجات المكتوبة التي أُرسلت إلى الصحف والجهات الأجنبية. وفي الريف شاركت النساء في المقاومة اليومية، من إخفاء المنشورات إلى حماية البيوت من التفتيش، وهو دور لا تذكره كثير من الكتب لكنه ظاهر في مذكرات من عاصرن تلك الفترة.</p><p>ولم تبقَ هذه الأعمال فردية، بل انتظمت في لجان. فتشكّلت بعد ١٩١٩ لجنة نسائية مركزية تعمل مع لجنة الوفد، وتولّت جمع التبرعات ورعاية أسر المعتقلين وإعداد المذكرات التي تُرسل إلى الصحف والجهات الأجنبية. وفي سنة ١٩٢٣ تأسس الاتحاد النسائي المصري، وضم في عضويته هدى شعراوي ونبوية موسى وغيرهن، وطالب بتعليم البنات وبالتعليم الجامعي للمرأة وبحقها في التصويت. وكانت مجلة «المرأة الجديدة» التي أصدرتها هدى شعراوي سنة ١٩٢١ منبرًا لهذا التنظيم تنشر فيه المقالات عن التعليم والعمل والقانون، بعد أن كانت مجلة «الفتاة» التي أصدرتها هند نوفل في الإسكندرية سنة ١٨٩٢ قد مهّدت لهذا التقليد قبل ذلك بثلاثين سنة.</p><p>أما الأثر طويل المدى فكان أهم من المظاهرة نفسها. فبعد ١٩١٩ لم يعد مقبولًا أن يُقال إن السياسة شأن الرجال فقط. وفي سنة ١٩٢٣ تأسس الاتحاد النسوي المصري برئاسة هدى شعراوي، وربط بين المطالبة باستقلال البلاد والمطالبة بحقوق المرأة في التعليم والعمل. وفي السنة نفسها صدر دستور ١٩٢٣، ودخلت الفتيات المدارس الثانوية بأعداد أكبر، وظهرت صحف نسائية، وبرزت أسماء مثل نبوية موسى التي طالبت بتعليم البنات وبمساواتهن في الفرص. ولعل أهم ما يعبر عن هذا التغير أن هدى شعراوي وصفيّة زغلول أصبحتا رمزًا وطنيًا، تُذكر أسماؤهما في كتب التاريخ إلى جانب أسماء زعماء الوفد.</p><p>ومن المشاهد التي بقيت في الذاكرة أن هدى شعراوي خلعت حجابها في محطة القطار في القاهرة سنة ١٩٢٣ بعد عودتها من مؤتمر نسائي في روما، وكان ذلك إعلانًا رمزيًا منها لا دعوة إلى كل النساء، لكنه دلّ على أن النقاش حول موقع المرأة صار جزءًا من النقاش العام. وفي التعليم فُتحت مدارس البنات بأعداد أكبر، وتأسست مدارس لتعليم المعلمات، وبدأت الفتيات يدخلن الجامعة المصرية في نهاية العشرينيات بعد تحويلها إلى جامعة حكومية سنة ١٩٢٥.</p><p>ومع ذلك لا يصح المبالغة. فالحقوق التي حصلت عليها المرأة بعد ١٩١٩ كانت محدودة ومرتبطة بالنساء المتعلمات في المدن، بينما ظلت نساء الريف والطبقات الفقيرة بعيدة عنها، وحق التصويت بعيدًا سنوات طويلة. لكن ١٩١٩ كسر الحاجز الأول: صارت المرأة مرئية في المجال العام، وصار خروجها للسياسة أمرًا يمكن الدفاع عنه، وهذه بداية الحركة النسوية المصرية في القرن العشرين.</p>
+    </div>
+    <div class="panel reveal">
+      <h3>ما توصل إليه هذا الجزء</h3>
+      <ul><li>مظاهرة ١٦ مارس ١٩١٩ كانت أول ظهور علني واسع للمرأة المصرية في السياسة، وشاركت فيها أكثر من ثلاثمائة سيدة.</li><li>دور النساء لم يقف عند المظاهرة، بل شمل نقل الرسائل وجمع التبرعات والاحتجاجات المكتوبة والمقاومة اليومية في القرى.</li><li>النتيجة الحقيقية هي تغيّر النظرة الاجتماعية إلى المرأة، وبداية تنظيم نسوي رسمي بعد الثورة، مع بقاء المكاسب محدودة لنساء المدن المتعلمات.</li></ul>
+    </div>
+    <aside class="refs reveal">
+      <h3>مصادر هذا الفصل</h3>
+      <ul><li>هدى شعراوي، «مذكرات هدى شعراوي»، دار الهلال، القاهرة.</li><li>عبد الرحمن الرافعي، «ثورة ١٩١٩»، دار المعارف.</li><li>«مجلة الفتاة»، هند نوفل، الإسكندرية، ١٨٩٢.</li><li>«مجلة المرأة الجديدة»، هدى شعراوي، القاهرة، ١٩٢١.</li><li>كتاب التاريخ الوطني، الصف الثاني الثانوي، وزارة التربية والتعليم والتعليم الفني، ٢٠٢٦ / ٢٠٢٧.</li></ul>
+    </aside>
+  </div>
+</section>
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <span class="chapter-num">٠٣</span>
+      <div>
+        <span class="label">الفصل الثالث</span>
+        <h2>مشاركة الطبقات في الوحدة الوطنية</h2>
+      </div>
+    </div>
+    <blockquote class="subq reveal"><b>السؤال الفرعي</b>كيف شاركت طبقات الشعب المختلفة في ثورة ١٩١٩، وما الذي جمع بينها؟</blockquote>
+    <div class="prose reveal">
+      <p>من أهم ما يميز ثورة ١٩١٩ عن الحركات الوطنية التي سبقتها أنها لم تكن حركة طبقة واحدة ولا حركة نخبة سياسية تتحرك وحدها، بل حركة شاركت فيها طبقات المدينة والريف معًا في الوقت نفسه. فبعد اعتقال سعد زغلول ورفاقه في ٨ مارس ١٩١٩، بدأت المظاهرات من طلبة المدارس العليا وطلبة الحقوق، ثم امتدت في أيام قليلة إلى المحامين والموظفين والعمال والتجار والفلاحين، حتى صارت السلطات البريطانية تواجه بلدًا كاملًا لا جماعة محدودة.</p><p>وكان الطلبة أول من تحرك. خرجوا في مظاهرات يوم ٩ مارس في القاهرة، ثم أعلنوا إضراب المدارس، وانضم إليهم طلبة الأزهر، وكان الطلبة في هذا الوقت قادرين على الاتصال السريع بين الأحياء ونقل الخبر من مدرسة إلى مدرسة. ثم جاء دور أصحاب المهن الحرة، فأعلن المحامون إضرابهم عن العمل، وتقدّم عدد من الموظفين باستقالاتهم، ورفض بعض القضاة النظر في القضايا، وكان لهذا الموقف وقع كبير لأن هذه الطبقة كانت أقرب الطبقات إلى الدولة وإلى الأجانب، فسقوطها في صف الثورة معناه أن الدولة فقدت غطاءها الشرعي أمام الناس.</p><p>أما العمال فقد كانوا القلب النابض للثورة. في ١٥ مارس ١٩١٩ أضرب عمال السكك الحديدية، وتجاوز عددهم أربعة آلاف عامل، فتوقفت حركة القطارات وتعطّل نقل الجنود البريطانيين، ثم امتد الإضراب إلى عمال الترام والبريد والكهرباء والمطابع في القاهرة والإسكندرية. وفي ١٨ مارس وقعت مذبحة عمال ورش السكك الحديدية في بولاق، وسقط فيها عدد من القتلى والجرحى، فزادت الحادثة من غضب الناس بدلًا من أن تخففه. وكان العمال ينظمون أنفسهم في لجان تتولى تنظيم الإضراب وتوزيع المساعدات على الأسر المحتاجة.</p><p>وفي الريف كان الفلاحون يشاركون بطريقتهم الخاصة. قطعوا خطوط السكك الحديدية في أماكن كثيرة حتى لا تتحرك القطارات، وهاجموا أعمدة التلغراف، ورفضوا بيع محصولهم للجيش البريطاني، وواجهوا حملات التفتيش والاعتقال في قراهم. وقد كان لهذا الدور أثر حاسم، لأن السلطات كانت تعتمد على الريف في الطعام والنقل والرجال، فلما تحرّك الريف فقدت الحكومة السيطرة على البلاد خارج المدن الكبرى. وشارك التجار أيضًا بإغلاق محلاتهم وإعلان مقاطعة البضائع البريطانية، وهي فكرة ظهرت في تلك السنوات وصارت بعد ذلك أداة يستخدمها المصريون في مواجهة الاحتلال.</p><p>وكان للثورة تنظيم يحرّكها رغم غياب قادتها. فتشكّلت في القاهرة لجنة مركزية من أعضاء الوفد الذين لم يُعتقلوا، كانت توزّع البيانات وتنسّق بين الطلبة والمحامين والعمال وتتلقى الأخبار من الأقاليم، ولم تستطع السلطات إسكاتها بالاعتقال لأن كل من يُقبض عليه كان يُستبدل بغيره. وفي مواجهة هذا الانتشار عيّنت بريطانيا اللورد ألنبي مندوبًا ساميًا في مارس ١٩١٩ بسلطات عسكرية واسعة، ثم اضطرت في ٧ أبريل ١٩١٩ إلى الإفراج عن سعد زغلول ورفاقه ونقلهم إلى باريس. ولم يحصل الوفد على شيء في مؤتمر الصلح، لأن الولايات المتحدة اعترفت بالحماية البريطانية، فعاد إلى طريق آخر: الضغط من الداخل والمفاوضة.</p><p>والسؤال المهم: ما الذي جمع هذه الطبقات مع اختلاف مصالحها؟ ثلاثة أسباب. الأول الشعور المشترك بالظلم: الفلاح تعب من التجنيد وبيع محصوله بأبخس الأثمان، والعامل من انخفاض أجره وغلاء المعيشة، والموظف من سيطرة الأجانب على الوظائف العليا، والطالب من قيود التعليم والسياسة. والثاني قيادة معترف بها تمثل الأمة، وهي الوفد برئاسة سعد زغلول، فكان الناس يثقون أن مطالبهم ستُطرح باسم مصر. والثالث لغة وطنية دينية تستخدم المسجد والكنيسة والصحيفة والخطبة في قرية واحدة، فصارت المطالبة بالاستقلال دينية ووطنية في وقت واحد، وفهمتها كل الطبقات.</p><p>وقد تركت هذه المشاركة الواسعة أثرًا واضحًا بعد الثورة. فلم تعد الحركة الوطنية حكرًا على الأعيان والمثقفين، بل صارت قضية شعب كامل، وصار العمال والطلبة قوة يمكن أن تُحسب حسابها في السياسة. وظهرت بعد ١٩١٩ مطالب اجتماعية إلى جانب المطالب السياسية، مثل تحسين الأجور وتنظيم العمل وتوسيع التعليم. ولكن يجب أن نكون دقيقين أيضًا: هذه الطبقات شاركت في الثورة، لكنها لم تشارك بالتساوي في نتائجها. فالمناصب الوزارية والنيابية بعد ١٩٢٣ ذهبت في الأغلب إلى كبار الملاك والمحامين وأصحاب المهن، بينما بقي الفلاح والعامل بعيدين عن مراكز القرار، وظلت مشكلات الأرض والأجور كما هي تقريبًا.</p>
+    </div>
+    <div class="panel reveal">
+      <h3>ما توصل إليه هذا الجزء</h3>
+      <ul><li>ثورة ١٩١٩ كانت حركة شعبية شاملة شاركت فيها طبقات المدينة والريف معًا، لا حركة نخبة سياسية.</li><li>لكل طبقة شكل خاص في المشاركة: مظاهرات الطلبة، وإضراب المحامين والموظفين، وإضراب العمال، ومقاومة الفلاحين في القرى، ومقاطعة التجار.</li><li>الذي جمع هذه الطبقات هو الشعور المشترك بالظلم، ووجود قيادة وطنية معترف بها، ولغة وطنية دينية فهمها الجميع.</li><li>المشاركة في الثورة لم تعنِ المشاركة في النتائج، فقد ظل الفلاح والعامل بعيدين عن مراكز القرار بعد ١٩٢٣.</li></ul>
+    </div>
+    <aside class="refs reveal">
+      <h3>مصادر هذا الفصل</h3>
+      <ul><li>عبد الرحمن الرافعي، «ثورة ١٩١٩: تاريخ مصر القومي من سنة ١٩١٧ إلى سنة ١٩٢١»، دار المعارف، القاهرة.</li><li>عبد العظيم رمضان، «تطور الحركة الوطنية في مصر ١٩١٨ – ١٩٣٦»، الهيئة المصرية العامة للكتاب، القاهرة.</li><li>سعد زغلول، «مذكرات سعد زغلول»، تحقيق عبد العظيم رمضان، الهيئة المصرية العامة للكتاب، القاهرة.</li><li>«تقرير لجنة ملنر عن مصر، ١٩٢٠ – ١٩٢١».</li><li>كتاب التاريخ الوطني، الصف الثاني الثانوي، نظام البكالوريا المصرية ٢٠٢٦ / ٢٠٢٧، وزارة التربية والتعليم والتعليم الفني.</li></ul>
+    </aside>
+  </div>
+</section>
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <span class="chapter-num">٠٤</span>
+      <div>
+        <span class="label">الفصل الرابع</span>
+        <h2>الثورة الثقافية والفنية</h2>
+      </div>
+    </div>
+    <blockquote class="subq reveal"><b>السؤال الفرعي</b>ما التغيرات الثقافية والفنية التي رافقت الثورة وبعدها؟</blockquote>
+    <div class="prose reveal">
+      <p>الثورة لا تغيّر الحكومات فقط، بل تغيّر الكلمات التي يستخدمها الناس عن أنفسهم. وهذا ما حدث في مصر بعد ١٩١٩: قبل الثورة كان المصري في الغالب يُوصف بأنه «رعية» تابعة لسلطان أو لسلطة أجنبية، وبعدها صار يصف نفسه بأنه «مواطن» له حق في بلده، وصار يقول «أنا المصري» بمعنى الفخر لا بمعنى الإقرار بالتبعية. وهذا التغيّر في اللغة والوجدان هو ما نسميه الثورة الثقافية، وهي التي ظهرت في الصحافة والشعر والموسيقى والمسرح والفنون.</p><p>كانت الصحافة أول المجالات التي تغيّرت. فبعد صدور دستور ١٩٢٣ وعودة الحياة الحزبية، ظهرت صحف ومجلات تعبر عن الأحزاب وعن تيارات فكرية مختلفة، وصار للرأي العام مكان يقرأ فيه ويجادل. وأسس حزب الوفد جريدة «السياسة الأسبوعية» لتكون لسان حاله، وكتب فيها عدد من أهم كتاب مصر في ذلك الوقت، وتحوّلت مقالاتها إلى مادة يتناقش فيها الناس في المقاهي والبيوت. وفي الصحافة نفسها بدأ فن الكاريكاتير السياسي في النضج، فرسم رسامون صورًا تسخر من المندوب السامي ومن الحكومات المتعاقبة، وهي طريقة جديدة في النقد لم تكن ممكنة قبل الثورة.</p><p>ويمكن أن نتبيّن حجم هذا التغيّر من أسماء الصحف وتواريخها: «الأهرام» سنة ١٨٧٥، و«المقطم» سنة ١٨٨٩، و«الهلال» سنة ١٨٩٢، ثم «اللواء» التي أصدرها مصطفى كامل سنة ١٩٠٠، و«الجريدة» لسان حال حزب الأمة سنة ١٩٠٧، ثم «السياسة» و«السياسة الأسبوعية» للوفد في العشرينيات، ثم «روز اليوسف» سنة ١٩٢٥ التي فتحت باب الصحافة الاجتماعية وصحافة التحقيق. وكانت هذه الصحف تُقرأ في المقاهي بصوت عالٍ، لأن كثيرًا من الناس لم يكونوا يعرفون القراءة، فكانت الجريدة تصل إلى من لا يقرأ عن طريق من يقرأ.</p><p>وفي الشعر كان التحول واضحًا أيضًا. كتب أحمد شوقي وحافظ إبراهيم وخليل مطران قصائد عن مصر وأهلها ومطالبهم، وخرج الشعر من مدح الحكام إلى الحديث عن الوطن والفلاح والموظف الصغير. ولم تكن الموسيقى بعيدة عن هذا: فقد قدّم سيد درويش أغاني للناس العاديين، وغنّى للوطن وللعمل، وأصبحت ألحانه تُردَّد في المظاهرات والمناسبات الوطنية، وهو ما يعني أن الفن خرج من قصور الأغنياء إلى الشارع.</p><p>أما المسرح والسينما فقد كانا مجالين جديدين تقريبًا. أسّس جورج أبيض فرقته المسرحية وقدم مسرحيات بالعربية الفصحى، ثم جاء يوسف وهبي وفرقة رمسيس في مطلع العشرينيات لتقديم مسرح يعتمد على الانفعال والحياة اليومية، وظهرت في العشرينيات أيضًا أولى الأفلام المصرية، وكانت بداية صناعة سينمائية ستصبح بعد ذلك من أهم صناعات الثقافة في مصر. وفي الفنون التشكيلية كان النحات محمود مختار يعمل على تمثال «نهضة مصر»، الذي أُزيح الستار عنه في ١٩٢٨، وصار التمثال بعد ذلك رمزًا بصريًا للثورة وللنهضة التي أرادها المصريون.</p><p>وتدل تواريخ صغيرة على تسارع الحركة: صدر «الديوان في الأدب والنقد» للعقاد والمازني سنة ١٩٢١ فبدأت مدرسة الديوان معركتها مع شعر المناسبات، ونشر أحمد شوقي مسرحياته الشعرية في العشرينيات، وأصدر طه حسين «في الشعر الجاهلي» سنة ١٩٢٦ فقامت ضده قضية أمام المحكمة، ثم نشر «الأيام» سنة ١٩٢٩، وكتب توفيق الحكيم «أهل الكهف» سنة ١٩٣٣. وفي السينما عُرض «ليلى» سنة ١٩٢٧ كأول فيلم مصري طويل، ثم «زينب» سنة ١٩٣٠، ثم أول فيلم ناطق «أولاد الذوات» سنة ١٩٣٢. ومات سيد درويش سنة ١٩٢٣ وهو في الحادية والثلاثين، بعد أن ترك ألحانًا تُغنى في المظاهرات وفي الأعراس في الوقت نفسه.</p><p>ولم تكن هذه الحركة الثقافية بعيدة عن التعليم. ففي سنة ١٩٢٥ تحوّلت الجامعة المصرية التي أُسست في ١٩٠٨ إلى جامعة فؤاد الأول، وصارت الدولة مسؤولة عن التعليم العالي، وزاد عدد المدارس، ودخلت الفتيات التعليم الثانوي بأعداد أكبر مما كان قبل الثورة. وفي الفكر ظهر جيل جديد من الكتاب، مثل طه حسين الذي أثار في ١٩٢٦ جدلًا واسعًا بكتابه «في الشعر الجاهلي»، وجماعة مدرسة الديوان في الشعر، وهي تيارات كانت تسأل: من نحن؟ وما علاقة مصر بعروبتها وبماضيها القديم؟ وهذا السؤال نفسه لم يكن مطروحًا بهذه الحدة قبل ١٩١٩.</p><p>ومع ذلك كانت هذه الثورة الثقافية في الأغلب ثورة المدينة. فالصحف والمسارح والجامعة والسينما كانت في القاهرة والإسكندرية ومدن قليلة، أما الريف فبقي على الثقافة الشفهية: الخطبة في المسجد والكنيسة، والأغنية الشعبية، والسيرة والحكاية. ولذلك وصل أثرها إلى المثقفين والطلبة أولًا، ثم إلى بقية الناس بالتدريج في العشرينيات والثلاثينيات عبر المدرسة والصحيفة، والإذاعة في مرحلة لاحقة.</p>
+    </div>
+    <div class="panel reveal">
+      <h3>ما توصل إليه هذا الجزء</h3>
+      <ul><li>الثورة غيّرت لغة الناس عن أنفسهم، من «رعية» إلى «مواطن» له حق في وطنه.</li><li>ظهرت صحافة حزبية وكاريكاتير سياسي، وتحوّل الشعر والغناء إلى التعبير عن الوطن والناس العاديين.</li><li>تأسّس مسرح عربي جديد، وبدأت السينما المصرية، وأُزيح الستار عن تمثال نهضة مصر في ١٩٢٨.</li><li>تحوّلت الجامعة المصرية إلى جامعة حكومية في ١٩٢٥، وظهر جيل فكري يسأل عن هوية مصر.</li><li>كان هذا الأثر في الأغلب في المدن، بينما وصل إلى الريف بالتدريج وبصورة أبطأ.</li></ul>
+    </div>
+    <aside class="refs reveal">
+      <h3>مصادر هذا الفصل</h3>
+      <ul><li>عبد الرحمن الرافعي، «ثورة ١٩١٩: تاريخ مصر القومي من سنة ١٩١٧ إلى سنة ١٩٢١»، دار المعارف، القاهرة.</li><li>محمد حسين هيكل، «مذكرات في السياسة المصرية»، دار المعارف، القاهرة.</li><li>كتاب التاريخ الوطني، الصف الثاني الثانوي، نظام البكالوريا المصرية ٢٠٢٦ / ٢٠٢٧، وزارة التربية والتعليم والتعليم الفني.</li><li>عباس محمود العقاد وإبراهيم عبد القادر المازني، «الديوان في الأدب والنقد»، القاهرة، ١٩٢١.</li><li>طه حسين، «في الشعر الجاهلي»، القاهرة، ١٩٢٦.</li><li>الموسوعة الثقافية: صفحات تاريخ الصحافة والمسرح والسينما المصرية في العشرينيات، الهيئة العامة للاستعلامات.</li></ul>
+    </aside>
+  </div>
+</section>
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <span class="chapter-num">٠٥</span>
+      <div>
+        <span class="label">الفصل الخامس</span>
+        <h2>الوحدة الوطنية والمواطنة</h2>
+      </div>
+    </div>
+    <blockquote class="subq reveal"><b>السؤال الفرعي</b>كيف صاغت الثورة فكرة الوحدة الوطنية والمواطنة، وما حدودها؟</blockquote>
+    <div class="prose reveal">
+      <p>إذا أردنا أن نختار جملة واحدة تلخص ما تركته ثورة ١٩١٩ في الوعي المصري، لاخترنا الشعار الذي رُدد في تلك الأيام: «الدين لله والوطن للجميع». هذه الجملة القصيرة كانت تعني أن الانتماء إلى الوطن أكبر من الانتماء إلى الطائفة، وأن المسلم والقبطي شريكان في بلد واحد، لهما الحق نفسه والواجب نفسه. ولم يكن هذا الشعار كلامًا نظريًا، بل ظهر في صورة عملية في مارس ١٩١٩، حين شارك الأقباط في المظاهرات، وخرج الكهنة والقساوسة مع الشيوخ في مسيرة واحدة، ويُروى أن القمص سرجيوس خطب في الأزهر في تلك الأيام، وصلى المسلمون والمسيحيون في كنيسة واحدة وفي مسجد واحد في مشاهد صارت جزءًا من ذاكرة الثورة.</p><p>وكان لهذه المشاركة تفاصيل يمكن تتبّعها. ففي مارس ١٩١٩ خرج الكهنة والرهبان في المظاهرات إلى جانب الشيوخ والطلبة، وخطب القمص سرجيوس في الأزهر وفي الكنائس، وصارت الكنائس ملجأ للجرحى وللطلبة المطاردين، وشارك الأقباط في لجان الوفد في القاهرة والأقاليم. ولما أُلّف الوفد كان في أعضائه ولجانه أقباط، وحرص سعد زغلول على أن يظهر في المحافل الأجنبية زعيم أمة واحدة لا زعيم طائفة. وفي العشرينيات انضم إلى الوفد مكرم عبيد فصار من أبرز خطبائه. وقد رأى طارق البشري أن هذا التعاون قام على قواعد المواطنة، أي أن الدولة المطلوبة تكون لكل المصريين، وأن المناصب والثروة لا تُوزّع على أساس الدين.</p><p>وقد كانت هذه الوحدة ضرورة سياسية قبل أن تكون فكرة نبيلة. فالمطالبة بالاستقلال لا يمكن أن تنجح إذا ظهرت بريطانيا بمظهر الحامي للأقباط ضد الأغلبية المسلمة، أو إذا انقسم المصريون إلى طائفتين تتفاوض كل واحدة مع الاحتلال على حساب الأخرى. ولهذا حرص الوفد على أن يكون في وفده أقباط، وأن يكون خطابه الوطني خطابًا شاملًا، وأن يُفهم العالم أن مصر تطالب بحقها بوصفها أمة واحدة لا بوصفها طائفة تريد أن تحكم طائفة أخرى.</p><p>وانتقلت الثورة من الاحتجاج إلى المؤسسات على مراحل واضحة. فبعد أن قاطع المصريون لجنة ملنر التي وصلت في ديسمبر ١٩١٩، تغيّر الموقف البريطاني تدريجيًا: فاوض ملنر سعد زغلول في لندن سنة ١٩٢٠، ثم أعلنت بريطانيا في ٢٨ فبراير ١٩٢٢ إنهاء الحماية والاعتراف بمصر دولة مستقلة، لكنها احتفظت لنفسها بأربعة أمور: تأمين مواصلات الإمبراطورية، والدفاع عن مصر، وحماية المصالح الأجنبية والأقليات، والسودان. ثم صدر دستور ١٩٢٣ في ١٩ أبريل، فقام على نظام نيابي من مجلسين، وأُجريت انتخابات فاز فيها الوفد بأغلبية كبيرة، وافتُتح البرلمان في مارس ١٩٢٤، وتشكّلت أول وزارة وفدية برئاسة سعد زغلول. فوصل من كان معتقلًا في مالطة سنة ١٩١٩ إلى رئاسة الوزراء سنة ١٩٢٤، وهذا في ذاته يقيس ما تغيّر.</p><p>وبعد الثورة انتقل هذا المعنى من الشعار إلى النصوص. فنص دستور ١٩٢٣ على أن المصريين جميعًا متساوون أمام القانون، وأنهم يتمتعون بالحقوق المدنية والسياسية نفسها، وأنه لا فرق بينهم في ذلك بسبب الأصل أو اللغة أو الدين. وأقام الدستور نظامًا نيابيًا، وحرية الصحافة والاجتماع، وأكد أن السيادة للأمة، وهي كلها معانٍ لم تكن موجودة في نظام الحماية. وهذا هو معنى المواطنة: أن يكون للفرد حقوق بوصفه عضوًا في الوطن، لا بوصفه عضوًا في طائفة أو عائلة أو طبقة.</p><p>لكن المواطنة التي صاغتها الثورة كانت ناقصة من عدة جهات، ولا بد أن نقول ذلك بصراحة. فالمرأة لم تحصل على حق التصويت والترشيح في دستور ١٩٢٣، وظل حقها السياسي مؤجلًا سنوات طويلة. ونص الدستور على أن الإسلام دين الدولة، وهو نص يعبّر عن واقع المجتمع لكنه طرح بعد ذلك أسئلة عن معنى المساواة الكاملة بين المواطنين. وظلت الامتيازات الأجنبية والمحاكم المختلطة قائمة، فكان الأجنبي في مصر أحسن حالًا من المصري أمام القضاء والضرائب، وهذا يناقض فكرة المواطنة من أساسها. وظل الفارق الطبقي كبيرًا، فالمشاركة في الانتخابات كانت مشروطة بمعرفة القراءة والكتابة وبقدر من الملكية، فاستُبعد كثير من الفلاحين والعمال من الحياة السياسية عمليًا.</p><p>ولم يدم هذا الانتصار طويلًا. ففي ١٩ نوفمبر ١٩٢٤ قُتل في القاهرة السير لي ستاك، الحاكم العام للسودان وقائد الجيش المصري، فوجّهت بريطانيا إنذارًا بمطالب تمس السيادة المصرية على السودان، فاستقالت وزارة سعد زغلول، وعاد الصراع حول تفسير الدستور وحول سلطات الملك، وتوقفت الحياة النيابية أكثر من مرة في الثلاثينيات. فالاستقلال الذي أُعلن سنة ١٩٢٢ كان استقلالًا ناقصًا، والمواطنة التي كتبها الدستور ظلت محدودة بالوجود البريطاني وبالامتيازات الأجنبية، حتى أُلغيت الامتيازات في مؤتمر مونترو سنة ١٩٣٧.</p><p>وهكذا صاغت ثورة ١٩١٩ الوحدة الوطنية صياغة عملية في لحظة الخطر، ووضعت أساسًا للمواطنة في الدستور والحياة السياسية، لكنها تركت ملفات مفتوحة: حقوق المرأة، والمساواة الكاملة، وإلغاء الامتيازات الأجنبية، والعدالة الاجتماعية. وهذه الملفات شغلت الحركة الوطنية في ثورة ١٩٣٥–١٩٣٦ وحتى ١٩٥٢، وكان شعارها في كل مرة العودة إلى معنى ١٩١٩: أن هذا الوطن لكل من يعيش فيه.</p>
+    </div>
+    <div class="panel reveal">
+      <h3>ما توصل إليه هذا الجزء</h3>
+      <ul><li>شعار «الدين لله والوطن للجميع» عبّر عن تحوّل الانتماء من الطائفة إلى الوطن، وظهر عمليًا في مشاركة الأقباط في الثورة.</li><li>دستور ١٩٢٣ نقل فكرة المواطنة إلى نصوص: مساواة أمام القانون، وسيادة للأمة، وحرية صحافة واجتماع.</li><li>المواطنة بقيت ناقصة: لا تصويت للمرأة، ونص على دين الدولة، وامتيازات أجنبية قائمة، وقيود معرفية ومادية على حق الانتخاب.</li><li>ظلت هذه الملفات مفتوحة وشغلت الحركة الوطنية بعد ١٩١٩، وعادت إليها الحركات اللاحقة.</li><li>وصلت الثورة إلى المؤسسات بعد ذلك: مقاطعة لجنة ملنر، ثم تصريح ٢٨ فبراير ١٩٢٢، ثم دستور ١٩٢٣، ثم برلمان ١٩٢٤ ووزارة يرأسها سعد زغلول.</li></ul>
+    </div>
+    <aside class="refs reveal">
+      <h3>مصادر هذا الفصل</h3>
+      <ul><li>دستور مصر ١٩٢٣، منشور في الجريدة الرسمية، ونصه متاح في المجموعات الوثائقية للدساتير المصرية.</li><li>عبد الرحمن الرافعي، «ثورة ١٩١٩: تاريخ مصر القومي من سنة ١٩١٧ إلى سنة ١٩٢١»، دار المعارف، القاهرة.</li><li>«تصريح ٢٨ فبراير ١٩٢٢»، الجريدة الرسمية.</li><li>طارق البشري، «المسلمون والأقباط في إطار الوحدة الوطنية»، دار الشروق، القاهرة.</li><li>كتاب التاريخ الوطني، الصف الثاني الثانوي، نظام البكالوريا المصرية ٢٠٢٦ / ٢٠٢٧، وزارة التربية والتعليم والتعليم الفني.</li></ul>
+    </aside>
+  </div>
+</section>
+
+<section class="band band--alt" id="conclusion">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">خلاصة البحث</span>
+      <h2>الخاتمة والنتائج والتوصيات</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="prose reveal"><p>بعد هذه الرحلة في خمسة جوانب من أثر ثورة ١٩١٩، نجمع النتائج في خمس نقاط. الأولى أن الثورة لم تنشأ من فراغ، بل من ضغط سياسي واقتصادي واجتماعي تراكم في سنوات الحماية والأحكام العرفية والحرب العالمية الأولى، وكان اعتقال سعد زغلول ورفاقه الشرارة التي حوّلت الغضب إلى حركة. والثانية أن المرأة خرجت في ١٩١٩ إلى المجال العام خروجًا جماعيًا علنيًا، وكسرت حاجزًا اجتماعيًا كان يبدو ثابتًا. والثالثة أنها كانت حركة شعبية شاركت فيها طبقات المدينة والريف، لكل طبقة شكلها، واجتمعت على الشعور بالظلم والثقة في قيادة وطنية. والرابعة أنها أنتجت حركة ثقافية وفنية غيّرت لغة الناس عن أنفسهم، في الصحافة والشعر والمسرح والسينما والفنون التشكيلية والتعليم الجامعي. والخامسة أنها صاغت الوحدة الوطنية والمواطنة صياغة عملية، ونقلتها إلى دستور ١٩٢٣، لكنها تركت ملفات مفتوحة لم تُحل.</p>
+<p>أما التوصيات، فنوصي أولًا بأن تُدرَّس ثورة ١٩١٩ في المدارس بوصفها ثورة اجتماعية لا مجرد حادثة سياسية، لأن أثرها في حياة الناس أطول من عمر المظاهرات. ونوصي ثانيًا بأن تُجمع شهادات الأسر والذاكرة الشعبية في القرى عن تلك السنوات، لأن كثيرًا من تاريخ الفلاحين والنساء لم يُكتب بعد في الكتب. ونوصي ثالثًا بأن يُقرأ دستور ١٩٢٣ بجانب وثائق الثورة، حتى يرى الطالب كيف يتحول الشعار إلى نص قانوني، وكيف يبقى بين الشعار والنص فرق كبير.</p>
+<p>ونضيف ملاحظة عن الذاكرة. فثورة ١٩١٩ لم تُحفظ في الكتب وحدها، بل في الأغاني والأمثال وأسماء الشوارع وروايات الأجداد عن «أيام ١٩١٩». وهذه الذاكرة مادة تاريخية بشرط الحذر، لأن الرواية الشفهية تخلط بين السنوات وتكبّر الأعداد، لكنها تحفظ ما لا تحفظه الوثائق: الخوف في القلوب، والفرح في أول مظاهرة، والشعور بأن الناس صاروا أصحاب بلد.</p>
+<p>وأخيرًا، هذا البحث لا يدّعي أنه قال كل شيء. فكل فصل من فصوله يمكن أن يكون بحثًا مستقلًا، وكل سؤال فرعي فيه ما زال يحتاج إلى مصادر أكثر، خصوصًا ما يتعلق بالريف وبالنساء وبالطبقات الفقيرة. لكننا حاولنا أن نقرأ الثورة كما عاشها الناس، لا كما تُكتب في الصفحات الأولى من الكتب فقط.</p></div>
+  </div>
+</section>
+
+<section class="band band--paper" id="sources">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">مراجع البحث</span>
+      <h2>قائمة المصادر والمراجع</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="srcbox reveal"><ol><li>عبد الرحمن الرافعي، «ثورة ١٩١٩: تاريخ مصر القومي من سنة ١٩١٧ إلى سنة ١٩٢١»، دار المعارف، القاهرة.</li><li>عبد العظيم رمضان، «تطور الحركة الوطنية في مصر ١٩١٨ – ١٩٣٦»، الهيئة المصرية العامة للكتاب، القاهرة.</li><li>هدى شعراوي، «مذكرات هدى شعراوي»، دار الهلال، القاهرة.</li><li>سعد زغلول، «مذكرات سعد زغلول»، تحقيق عبد العظيم رمضان، الهيئة المصرية العامة للكتاب، القاهرة.</li><li>محمد حسين هيكل، «مذكرات في السياسة المصرية»، دار المعارف، القاهرة.</li><li>طارق البشري، «المسلمون والأقباط في إطار الوحدة الوطنية»، دار الشروق، القاهرة.</li><li>دستور مصر ١٩٢٣، منشور في الجريدة الرسمية.</li><li>كتاب التاريخ الوطني، الصف الثاني الثانوي، نظام البكالوريا المصرية ٢٠٢٦ / ٢٠٢٧، وزارة التربية والتعليم والتعليم الفني.</li><li>«تقرير لجنة ملنر عن مصر، ١٩٢٠ – ١٩٢١».</li><li>«تصريح ٢٨ فبراير ١٩٢٢»، الجريدة الرسمية.</li><li>«الوقائع المصرية»، الجريدة الرسمية، أعداد ١٩١٤ – ١٩١٨.</li><li>«مجلة المرأة الجديدة»، هدى شعراوي، القاهرة، ١٩٢١.</li><li>«مجلة الفتاة»، هند نوفل، الإسكندرية، ١٨٩٢.</li><li>عباس محمود العقاد وإبراهيم عبد القادر المازني، «الديوان في الأدب والنقد»، القاهرة، ١٩٢١.</li><li>طه حسين، «في الشعر الجاهلي»، القاهرة، ١٩٢٦.</li></ol></div>
+  </div>
+</section>
+
+<section class="band band--alt" id="team">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">من قام بالعمل</span>
+      <h2>فريق العمل</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="note reveal">لكل طالب فصل واحد، واسمه يُكتب في النسخة المطبوعة من البحث.</p>
+    <div class="team">
+      <div class="member reveal"><span class="role">الفصل الأول</span><div class="blankline"><span class="k">الاسم</span><span class="blank"></span></div></div><div class="member reveal"><span class="role">الفصل الثاني</span><div class="blankline"><span class="k">الاسم</span><span class="blank"></span></div></div><div class="member reveal"><span class="role">الفصل الثالث</span><div class="blankline"><span class="k">الاسم</span><span class="blank"></span></div></div><div class="member reveal"><span class="role">الفصل الرابع</span><div class="blankline"><span class="k">الاسم</span><span class="blank"></span></div></div><div class="member reveal"><span class="role">الفصل الخامس</span><div class="blankline"><span class="k">الاسم</span><span class="blank"></span></div></div>
+      <div class="member reveal">
+        <span class="role">المعلم المشرف</span>
+        <div class="blankline"><span class="k">الاسم</span><span class="blank"></span></div>
+      </div>
+      <div class="member reveal">
+        <span class="role">المدرسة</span>
+        <div class="blankline"><span class="k">الاسم</span><span class="blank"></span></div>
+      </div>
+      <div class="member reveal">
+        <span class="role">الفصل</span>
+        <div class="blankline"><span class="k">الفصل</span><span class="blank"></span></div>
+      </div>
+      <div class="member reveal">
+        <span class="role">تاريخ التسليم</span>
+        <div class="blankline"><span class="k">التاريخ</span><span class="blank"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="kufi">أثر ثورة ١٩١٩ على المجتمع المصري</div>
+        <div class="small">مشروع بحثي — مادة التاريخ الوطني · نظام البكالوريا المصرية</div>
+      </div>
+      <div class="small"><a href="#top">العودة إلى أعلى الصفحة</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reading progress
+  var bar = document.querySelector('#progress span');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          var el = e.target;
+          var siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+          el.style.transitionDelay = Math.min(siblings, 3) * 70 + 'ms';
+          el.classList.add('in');
+          io.unobserve(el);
+        }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  // active nav link
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && targets.length) {
+    var nav = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var id = '#' + e.target.id;
+        links.forEach(function(a){
+          var on = a.getAttribute('href') === id;
+          a.classList.toggle('active', on);
+          if (on) {
+            var r = a.getBoundingClientRect(), nr = a.parentElement.getBoundingClientRect();
+            if (r.left < nr.left || r.right > nr.right) a.scrollIntoView({block:'nearest', inline:'center', behavior: reduce ? 'auto' : 'smooth'});
+          }
+        });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    targets.forEach(function(t){ nav.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>
