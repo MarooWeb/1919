@@ -30,10 +30,10 @@
   --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35);
   --bar:#0c1620e6;
 }
-html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; overflow-x:hidden}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{
-  margin:0; background:var(--paper); color:var(--ink);
+  margin:0; background:var(--paper); color:var(--ink); overflow-x:hidden;
   font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;
   font-size:17.5px; line-height:1.95;
   -webkit-font-smoothing:antialiased;
@@ -68,15 +68,17 @@ p{margin:0 0 1.05em}
 #progress span{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--accent))}
 
 /* drawer */
+html.drawer-open, html.drawer-open body{overflow:hidden}
 .drawer{
   position:fixed; top:0; bottom:0; left:0; right:auto; z-index:90; width:min(320px,86vw);
   background:var(--card); border-right:1px solid var(--line);
   transform:translateX(-102%); transition:transform .38s var(--ease);
   display:flex; flex-direction:column; padding:20px 18px; overflow-y:auto;
   box-shadow:0 0 60px rgba(0,0,0,.25);
+  visibility:hidden; pointer-events:none;
 }
 html[dir="rtl"] .drawer{left:auto; right:0; border-right:0; border-left:1px solid var(--line); transform:translateX(102%)}
-.drawer.open{transform:translateX(0) !important}
+.drawer.open{transform:translateX(0) !important; visibility:visible; pointer-events:auto}
 .drawer h2{font-size:.78rem; letter-spacing:.12em; color:var(--accent); margin:6px 0 16px}
 .drawer a{display:block; padding:11px 10px; border-radius:10px; color:var(--ink-2); font-size:.95rem; text-decoration:none; border-bottom:1px solid var(--line)}
 .drawer a:hover{background:rgba(156,59,31,.08); color:var(--accent)}
@@ -196,7 +198,8 @@ footer a{color:#e2b98f; text-decoration:none}
 }
 @media (max-width:699px){
   .nav{display:none}
-  .hero{padding-top:clamp(72px,14vw,96px)}
+  .hero{padding-top:88px}
+  .toolbar{inset-block-start:8px}
 }
 @media (min-width:700px){
   body{font-size:18.5px}
@@ -519,6 +522,7 @@ footer a{color:#e2b98f; text-decoration:none}
   var drawer = document.querySelector('.drawer'), scrim = document.querySelector('.scrim'), burger = document.querySelector('#btn-menu');
   function openDrawer(on){
     drawer.classList.toggle('open', on); scrim.classList.toggle('on', on);
+    root.classList.toggle('drawer-open', on);
     burger.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
   burger.addEventListener('click', function(){ openDrawer(!drawer.classList.contains('open')); });
